@@ -1,0 +1,24 @@
+services:
+  revanced:
+    image: topongo/revanced
+    build:
+      context: .
+      args:
+        REVANCED_VERSION: ${REVANCED_VERSION:-5.0.1}
+        REVANCED_PATCHES_VERSION: ${REVANCED_PATCHES_VERSION:-5.44.0}
+        APKEDITOR_VERSION: ${APKEDITOR_VERSION:-1.4.5}
+    volumes:
+      - cache:/cache
+      - ./input:/input
+      - ./output:/output
+      - ./revanced.keystore:/keystore
+      - ./selected_patches.json:/data/selected_patches.json
+      - ./packages.json:/data/packages.json
+    environment:
+      KEYSTORE_PASSWORD: "${KEYSTORE_PASSWORD:?}"
+      KEYSTORE_REVANCED_PASSWORD: "${KEYSTORE_REVANCED_PASSWORD:?}"
+      KEYSTORE_ENTRY_ALIAS: "ReVanced"
+      REVANCED_SELECTED_PATCHES: "${REVANCED_SELECTED_PATCHES:?}"
+
+volumes:
+  cache:
